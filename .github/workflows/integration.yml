@@ -37,6 +37,11 @@ jobs:
         uses: actions/checkout@v5.0.1
       - name: Setup Java and Gradle
         uses: ./.github/actions/setup-java-gradle
+      - name: Cache Gradle dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.gradle/caches
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'gradle.lockfile') }}
       - name: Check Gradle plugins
         run: ./gradlew :plugins:check
       - name: Check QR code project
